@@ -1,0 +1,16 @@
+{
+  "typeCheckingMode": "standard",
+  "pythonVersion": "3.11",
+  "venvPath": "../../..",
+  "venv": ".venv",
+  "extraPaths": [
+    "../../..",
+    "../..",
+    "..",
+    "."
+  ],
+  "include": ["core_mihoyo", "__init__.py", "__nest__.py"],
+  "exclude": ["**/__pycache__", ".venv"],
+  "reportMissingImports": "warning",
+  "reportMissingTypeStubs": "none"
+}

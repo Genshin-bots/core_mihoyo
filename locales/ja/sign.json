@@ -1,0 +1,17 @@
+{
+  "log.sign.config_skip": "設定ファイルで[サイレント認証をスキップ]が有効になっていないため、今回のチェックインタスクをスキップします...",
+  "log.sign.game_name_delay": "[{game_name}] [チェックイン] {p0} ユーザーのチェックインが完了しました。{delay} 秒後に次のチェックインを実行します",
+  "log.sign.game_name_uid_list": "[{game_name}] [全員再チェックイン] [UID リスト] {uid_list}",
+  "log.sign.game_name_uid_list_2": "ℹ️ [{game_name}] [全件再チェックイン] [UID リスト] {uid_list}",
+  "log.sign.international_server_uid_checked_ok": "[国際サーバーチェックイン] {uid} のチェックインに成功しました！",
+  "log.sign.sign_title": "{sign_title} リクエストのしきい値を超えました...",
+  "log.sign.sign_title_uid": "{sign_title} {uid} チェックインを開始",
+  "log.sign.sign_title_uid_3": "{sign_title} {uid} このユーザーには認証コードがありません！",
+  "log.sign.sign_title_uid_4": "{sign_title} {uid} このユーザーは本日すでにチェックイン済みのため、スキップします...",
+  "log.sign.sign_title_uid_delay": "{sign_title} {uid} CAPTCHA を取得しました。{delay} 秒待機します",
+  "log.sign.sign_title_uid_delay_3": "{sign_title} {uid} CAPTCHA を取得できませんでした。{delay} 秒後に再試行します...",
+  "log.sign.sign_title_uid_im": "{sign_title} UID{uid} のチェックインに失敗しました。結果: {im}",
+  "log.sign.sign_title_uid_index": "{sign_title} [サイレント認証] {uid} このユーザーは {index} 回の再試行後に認証に成功しました！",
+  "log.sign.sign_title_uid_mes_done": "{sign_title} UID{uid} のチェックイン完了！\n📝結果: {mes_im}\n🚨未チェックイン回数: {sign_missed}",
+  "log.sign.sign_title_uid_retcode_error": "{sign_title} {uid} でエラー発生、エラーコード: {retcode}、エラーメッセージ: {error_msg}！"
+}

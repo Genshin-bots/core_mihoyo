@@ -1,0 +1,19 @@
+[project]
+name = "core_mihoyo"
+version = "0.1.0"
+description = "GsCore 米哈游基础设施元插件（米游社 API、账号/CK/推送数据模型、扫码登录、签到与第三方游戏数据站 API）"
+requires-python = ">=3.11,<4.0"
+dependencies = [
+    "qrcode>=7.4",
+    "beautifulsoup4>=4.12",
+    "lxml>=4.9",
+]
+
+[tool.gsuid]
+kind = "meta"
+provides = "core_mihoyo"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["..", "../../.."]

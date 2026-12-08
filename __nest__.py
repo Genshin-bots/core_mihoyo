@@ -1,0 +1,1 @@
+# Nested GsCore plugin marker.

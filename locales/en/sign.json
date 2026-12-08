@@ -1,0 +1,17 @@
+{
+  "log.sign.config_skip": "[Skip Seamless Verification] is not enabled in the configuration file; skipping this check-in task...",
+  "log.sign.game_name_delay": "[{game_name}] [Check-in] Checked in {p0} users; waiting {delay} seconds before the next check-in",
+  "log.sign.game_name_uid_list": "[{game_name}] [Make Up All Check-ins] [UID List] {uid_list}",
+  "log.sign.game_name_uid_list_2": "ℹ️ [{game_name}] [Make Up All Check-ins] [UID List] {uid_list}",
+  "log.sign.international_server_uid_checked_ok": "[International Server Check-in] {uid} checked in successfully!",
+  "log.sign.sign_title": "{sign_title} Request threshold exceeded...",
+  "log.sign.sign_title_uid": "{sign_title} {uid} Starting check-in",
+  "log.sign.sign_title_uid_3": "{sign_title} {uid} This user has no verification code!",
+  "log.sign.sign_title_uid_4": "{sign_title} {uid} This user has already checked in today; skipping...",
+  "log.sign.sign_title_uid_delay": "{sign_title} {uid} CAPTCHA obtained; waiting {delay} seconds",
+  "log.sign.sign_title_uid_delay_3": "{sign_title} {uid} CAPTCHA not obtained; retrying in {delay} seconds...",
+  "log.sign.sign_title_uid_im": "{sign_title} UID{uid} check-in failed. Result: {im}",
+  "log.sign.sign_title_uid_index": "{sign_title} [Seamless Verification] {uid} Verification succeeded after {index} retries!",
+  "log.sign.sign_title_uid_mes_done": "{sign_title} UID{uid} check-in complete!\n📝Result: {mes_im}\n🚨Missed count: {sign_missed}",
+  "log.sign.sign_title_uid_retcode_error": "Error for {sign_title} {uid}, error code: {retcode}, error message: {error_msg}!"
+}
