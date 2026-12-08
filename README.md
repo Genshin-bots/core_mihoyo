@@ -1,6 +1,21 @@
-# core_mihoyo
+<p align="center">
+  <a href="https://github.com/Genshin-bots/core_mihoyo/">
+    <img src="./ICON.png" width="256" height="256" alt="core_mihoyo">
+  </a>
+</p>
 
-GsCore 米哈游基础设施元插件（`[tool.gsuid] kind = "meta"`）。
+<h1 align="center">core_mihoyo 0.1.0</h1>
+<h4 align="center">米游社 API、账号数据、扫码登录与第三方游戏数据站 API 基础设施</h4>
+
+<div align="center">
+  <a href="https://docs.sayu-bot.com/" target="_blank">安装文档</a> &nbsp; · &nbsp;
+  <a href="https://github.com/Genshin-bots/core_mihoyo/issues">问题反馈</a> &nbsp; · &nbsp;
+  <a href="https://github.com/Genshin-bots/core_mihoyo/pulls">贡献代码</a>
+</div>
+
+> [!WARNING]
+> 本仓库是 GsCore 元插件（`[tool.gsuid] kind = "meta"`），不是 NoneBot2 或其他 Bot 平台的独立插件。
+> 业务插件应通过 `require_plugins` 声明依赖后使用本插件提供的 API。
 
 ## 提供的能力
 
@@ -32,3 +47,13 @@ from core_mihoyo.api.thirdparty import enka, ambr, akashadata, hakush, hhw, mini
 from core_mihoyo.mys.models import IndexData, MihoyoAvatar
 from core_mihoyo.thirdparty_api.ambr.request import get_ambr_event_info
 ```
+
+## 数据安全
+
+> [!CAUTION]
+> 提交 Issue、Pull Request 或日志前，删除 Cookie、Stoken、UID 与真实账号信息。
+
+## 丨其他
+
++ 如果对本插件有功能建议或 Bug 报告，欢迎提交 Issue 或 Pull Request。
++ 如果本插件对你有帮助，欢迎为仓库点 Star。
