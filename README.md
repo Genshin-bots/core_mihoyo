@@ -48,6 +48,24 @@ from core_mihoyo.mys.models import IndexData, MihoyoAvatar
 from core_mihoyo.thirdparty_api.ambr.request import get_ambr_event_info
 ```
 
+## 自定义扫码登录卡片
+
+`qrcode_login` 支持 `render=` 钩子：插件自行绘制品牌海报，框架只发这一张图（不发默认文字与免责声明）。
+
+```python
+from PIL import Image
+from core_mihoyo.api import qrcode_login
+from gsuid_core.utils.image.qrcode import make_qrcode
+
+async def render_card(url: str) -> Image.Image:
+    poster = Image.open("my_login_card.png").convert("RGBA")
+    qr = make_qrcode(url, fill_color=(92, 64, 40), back_color=None, size=300, error_correction="H")
+    poster.paste(qr, (150, 80), qr)  # back_color=None 返回透明 RGBA, 以自身作 mask 粘贴
+    return poster
+
+await qrcode_login(bot, ev, user_id, render=render_card)
+```
+
 ## 数据安全
 
 > [!CAUTION]

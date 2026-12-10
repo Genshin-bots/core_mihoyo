@@ -14,9 +14,10 @@ from .add_ck import (
     get_persist_cookie_data,
 )
 from .add_fp import deal_fp
-from .qrlogin import refresh, qrcode_login, get_qrcode_base64
+from .qrlogin import QRLoginRender, refresh, qrcode_login, get_qrcode_base64
 
 __all__ = [
+    "QRLoginRender",
     "build_cn_account_cookie",
     "deal_ck",
     "deal_fp",

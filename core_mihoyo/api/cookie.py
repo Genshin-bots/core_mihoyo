@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from ..cookie_manager import (
+    QRLoginRender,
     add_ck as add_ck,
     add_fp as add_fp,
     deal_ck,
@@ -24,6 +25,7 @@ from ..cookie_manager import (
 )
 
 __all__ = [
+    "QRLoginRender",
     "add_ck",
     "add_fp",
     "build_cn_account_cookie",

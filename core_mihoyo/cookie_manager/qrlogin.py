@@ -1,6 +1,9 @@
 import asyncio
 from typing import Any, Tuple, Union, Literal
 from pathlib import Path
+from collections.abc import Callable, Awaitable
+
+from PIL import Image
 
 from gsuid_core.bot import Bot
 from gsuid_core.i18n import t
@@ -10,6 +13,8 @@ from gsuid_core.segment import MessageSegment
 from gsuid_core.utils.cookie_manager.qrlogin import get_qrcode_base64
 
 from ..mys_api import mys_api
+
+QRLoginRender = Callable[[str], Awaitable[Image.Image | bytes | str]]
 
 
 async def refresh(
@@ -40,7 +45,7 @@ async def refresh(
     return True, status_data
 
 
-async def qrcode_login(bot: Bot, ev: Event, user_id: str) -> str:
+async def qrcode_login(bot: Bot, ev: Event, user_id: str, *, render: QRLoginRender | None = None) -> str:
     async def send_msg(msg: str):
         await bot.send(msg)
         return ""
@@ -49,23 +54,26 @@ async def qrcode_login(bot: Bot, ev: Event, user_id: str) -> str:
     if isinstance(code_data, int):
         return await send_msg("[登录]链接创建失败...")
 
-    path = Path(__file__).parent / f"{user_id}.gif"
+    if render is not None:
+        await bot.send(MessageSegment.image(await render(code_data["url"])))
+    else:
+        path = Path(__file__).parent / f"{user_id}.gif"
 
-    im = []
-    im.append(MessageSegment.text("请使用米游社扫描下方二维码登录："))
-    im.append(MessageSegment.image(await get_qrcode_base64(code_data["url"], path, ev.bot_id)))
-    im.append(
-        MessageSegment.text(
-            "免责声明:您将通过扫码完成获取米游社sk以及ck。\n"
-            "我方仅提供米游社查询及相关游戏内容服务,\n"
-            "若您的账号封禁、被盗等处罚与我方无关。\n"
-            "害怕风险请勿扫码~"
+        im = []
+        im.append(MessageSegment.text("请使用米游社扫描下方二维码登录："))
+        im.append(MessageSegment.image(await get_qrcode_base64(code_data["url"], path, ev.bot_id)))
+        im.append(
+            MessageSegment.text(
+                "免责声明:您将通过扫码完成获取米游社sk以及ck。\n"
+                "我方仅提供米游社查询及相关游戏内容服务,\n"
+                "若您的账号封禁、被盗等处罚与我方无关。\n"
+                "害怕风险请勿扫码~"
+            )
         )
-    )
-    await bot.send(MessageSegment.node(im))
+        await bot.send(MessageSegment.node(im))
 
-    if path.exists():
-        path.unlink()
+        if path.exists():
+            path.unlink()
 
     status, login_data = await refresh(code_data)
     if status:

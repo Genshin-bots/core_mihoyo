@@ -7,6 +7,7 @@ from .bbs import process_tag, soup_to_img, get_post_img
 from .mys import MysApi, BaseMysApi, _MysApi, mys_api
 from .sign import GAME_NAME_MAP, sign_in, daily_sign, sign_error, single_daily_sign
 from .cookie import (
+    QRLoginRender,
     deal_ck,
     deal_fp,
     refresh,
@@ -77,6 +78,7 @@ __all__ = [
     "GsUser",
     "MysApi",
     "PushAdmin",
+    "QRLoginRender",
     "_MysApi",
     "akashadata",
     "ambr",
